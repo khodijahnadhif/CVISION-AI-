@@ -1,0 +1,62 @@
+{% extends "base_dash.html" %}
+{% block title %}Bandingkan Lowongan{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: LABORATORIUM PENCOCOKAN DUA BERKAS (CV <-> Beam <-> Job Desc) -->
+<section class="page-hero hero-forest">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Laboratorium Pencocokan Spesifik</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Bandingkan CV vs <span style="color:var(--s300)">Lowongan</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Pilih salah satu CV tersimpan lalu tempel deskripsi lowongan dari portal mana pun untuk melihat persentase kecocokan dan keterampilan yang masih kurang.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-beam"></div>
+    <div class="art-file f-left" style="transform:translateX(-72px) rotate(-6deg)"><span class="af-tag" style="background:var(--s100);color:var(--s900)">CV ANDA</span><div class="af-l dark"></div><div class="af-l lime"></div><div class="af-l"></div></div>
+    <span class="art-pill float-slow" style="background:var(--s300);color:var(--p800)">⚡ AI Match</span>
+    <div class="art-file f-right" style="transform:translateX(72px) rotate(6deg)"><span class="af-tag" style="background:var(--t50);color:var(--t800)">LOWONGAN</span><div class="af-l blue"></div><div class="af-l"></div><div class="af-l dark"></div></div>
+  </div>
+</section>
+
+{% if not cvs %}
+  <div class="card" style="text-align:center;padding:46px 24px">
+    <div class="float-slow" style="font-size:38px;margin-bottom:8px">⚖️</div>
+    <h2 style="font-size:24px">Belum ada berkas CV tersimpan</h2>
+    <p style="color:var(--n800);margin:8px auto 20px;max-width:420px">Unggah minimal satu berkas CV terlebih dahulu agar bisa dibandingkan dengan deskripsi lowongan incaran Anda.</p>
+    <a class="btn btn-primary" href="/unggah-cv">Unggah CV Sekarang →</a>
+  </div>
+{% else %}
+<div class="grid g2" style="align-items:start">
+  <form method="post" action="/bandingkan" class="card" style="display:grid;gap:15px">
+    <div>
+      <label class="label" for="cv_id">1. Pilih Berkas CV Anda</label>
+      <select id="cv_id" name="cv_id" class="input">{% for c in cvs %}<option value="{{ c.id_dokumen_cv }}">{{ c.nama_file_asli }} ({{ c.tanggal_unggah|fmt_date }})</option>{% endfor %}</select>
+    </div>
+    <div>
+      <label class="label" for="job_text">2. Tempel Deskripsi & Kualifikasi Lowongan</label>
+      <textarea id="job_text" name="job_text" rows="10" required class="input" placeholder="Tempel tanggung jawab, syarat keterampilan, dan kualifikasi lowongan di sini (minimal 30 karakter)…"></textarea>
+    </div>
+    {% if error %}<div class="alert-err">{{ error }}</div>{% endif %}
+    <button class="btn btn-primary" type="submit">Analisis Kecocokan dengan Gemini AI →</button>
+  </form>
+
+  <div class="card" style="min-height:360px;display:flex;flex-direction:column;justify-content:center">
+    {% if not result %}
+      <div style="text-align:center;padding:24px">
+        <div class="float-slow" style="width:74px;height:74px;margin:0 auto 14px;border-radius:22px;background:var(--s50);border:1px solid var(--s300);display:grid;place-items:center;font-size:30px">🔬</div>
+        <h3 style="font-size:22px">Menunggu Data Perbandingan</h3>
+        <p style="font-size:14px;color:var(--n700);max-width:340px;margin:8px auto 0">Hasil skor kecocokan, daftar skill yang sudah terpenuhi, celah skill yang kurang, serta langkah penyesuaian CV akan tampil di panel ini.</p>
+      </div>
+    {% else %}
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px">
+        <div class="ring" style="width:118px;height:118px;flex-shrink:0;background:conic-gradient(var(--s300) 0 {{ result.skor_cocok }}%,var(--n100) {{ result.skor_cocok }}% 100%)"><div class="ring-in" style="width:90px;height:90px"><span class="ring-num" style="font-size:28px">{{ result.skor_cocok }}%</span></div></div>
+        <div><p class="eyebrow">Ringkasan Kecocokan</p><p style="font-size:14px;margin:0">{{ result.ringkasan }}</p></div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div><strong style="font-size:13px;display:block;margin-bottom:6px">✓ Keterampilan Sudah Cocok:</strong><div style="display:flex;flex-wrap:wrap;gap:6px">{% for s in result.keterampilan_cocok %}<span class="badge badge-aktif">{{ s }}</span>{% endfor %}</div></div>
+        <div><strong style="font-size:13px;display:block;margin-bottom:6px">⚠ Keterampilan Masih Kurang:</strong><div style="display:flex;flex-wrap:wrap;gap:6px">{% for s in result.keterampilan_kurang %}<span class="badge badge-menunggu">+ {{ s }}</span>{% endfor %}</div></div>
+        <div style="border-top:1px solid var(--n200);padding-top:12px"><strong style="font-size:13px">Saran Penyesuaian CV:</strong><ul style="padding-left:18px;font-size:13.5px;margin:6px 0 0;display:grid;gap:5px">{% for s in result.saran %}<li>{{ s }}</li>{% endfor %}</ul></div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

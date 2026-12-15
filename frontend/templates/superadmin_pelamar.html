@@ -1,0 +1,41 @@
+{% extends "base_dash.html" %}
+{% block title %}Kelola Pelamar{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: DIREKTORI AKUN PELAMAR -->
+<section class="page-hero hero-forest">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Direktori Pengguna</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Kelola Akun <span style="color:var(--s300)">Pelamar</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Pantau status akun pelamar terdaftar. Demi privasi, isi berkas CV pelamar tidak dapat diakses oleh Admin maupun Super Admin.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:146px;height:146px"></div>
+    <div class="art-file f-mid" style="align-items:center;justify-content:center">
+      <div style="width:42px;height:42px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:20px">👥</div>
+      <strong style="font-size:11px;margin-top:4px">{{ pelamar_list|length }} PELAMAR</strong>
+    </div>
+  </div>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Pelamar</th><th>Jumlah CV</th><th>Status Akun</th><th>Terdaftar</th><th></th></tr></thead>
+    <tbody>
+      {% for u in pelamar_list %}
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:10px;background:var(--s100);color:var(--s900);display:grid;place-items:center;font-weight:800">{{ u.nama_lengkap[0]|upper }}</div>
+            <div><strong>{{ u.nama_lengkap }}</strong><div style="font-size:12px;color:var(--n700)">{{ u.email }}</div></div>
+          </div>
+        </td>
+        <td><span class="badge badge-info">{{ u.dokumen_cvs|length }} berkas</span></td>
+        <td><span class="badge badge-{{ u.status_akun }}">{{ u.status_akun }}</span></td>
+        <td>{{ u.tanggal_daftar|fmt_date }}</td>
+        <td style="text-align:right"><form method="post" action="/superadmin/user/{{ u.id_pengguna }}/toggle"><button class="btn btn-outline btn-sm" type="submit">{{ 'Nonaktifkan' if u.status_akun == 'aktif' else 'Aktifkan' }}</button></form></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

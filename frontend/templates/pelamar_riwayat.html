@@ -1,0 +1,66 @@
+{% extends "base_dash.html" %}
+{% block title %}Riwayat Analisis{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: LINIMASA PERKEMBANGAN SKOR (Animated Stacked CV Versions) -->
+<section class="page-hero hero-indigo">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Arsip & Evolusi Skor</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Riwayat <span style="color:var(--s300)">Analisis CV</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Bandingkan kenaikan skor antar versi CV yang pernah Anda pindai. Rekomendasi pada riwayat lama otomatis menyaring ulang status perusahaan aktif terkini.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--n100);color:var(--n800)">V.01</span><div class="af-l"></div><div class="af-l blue"></div></div>
+    <div class="art-file f-mid"><span class="af-tag" style="background:var(--t50);color:var(--t800)">V.02</span><div class="af-l dark"></div><div class="af-l blue"></div><div class="af-l"></div></div>
+    <div class="art-file f-right"><span class="af-tag" style="background:var(--s100);color:var(--s900)">V.03 ↑</span><div class="af-l lime"></div><div class="af-l dark"></div><div class="af-l"></div></div>
+  </div>
+</section>
+
+{% if not proses_list %}
+  <div class="card" style="text-align:center;padding:48px 24px">
+    <div class="float-slow" style="font-size:38px;margin-bottom:8px">🗂️</div>
+    <h2 style="font-size:24px">Belum ada arsip analisis</h2>
+    <p style="color:var(--n800);margin:8px auto 20px;max-width:420px">Setiap CV yang selesai dipindai akan otomatis tercatat di sini untuk memantau progres perbaikan CV Anda.</p>
+    <a class="btn btn-primary" href="/unggah-cv">Unggah CV Pertama →</a>
+  </div>
+{% else %}
+  {% if proses_list|length > 1 %}
+  <section class="card" style="margin-bottom:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div><p class="eyebrow">Perbandingan Antar Versi</p><h3 style="font-size:20px">Grafik Perkembangan Skor CV</h3></div>
+      <a class="btn btn-primary btn-sm" href="/unggah-cv">+ Uji Versi Baru</a>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:14px;height:140px;padding:14px 16px;background:var(--n50);border-radius:18px;border:1px solid var(--n200);overflow-x:auto">
+      {% for p in proses_list[:10]|reverse %}
+        <a href="/analisis/{{ p.id_proses_cv }}" style="flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none">
+          <strong style="font-size:12px;color:var(--p700)" class="tabular">{{ p.hasil_evaluasi.skor_total }}</strong>
+          <div style="width:100%;max-width:42px;height:{{ [p.hasil_evaluasi.skor_total, 14]|max }}px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--s400),var(--t500));transition:.3s"></div>
+          <small style="font-size:10.5px;color:var(--n700);max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">#{{ loop.index }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Berkas CV</th><th>Tanggal Pindai</th><th>Model AI</th><th>Skor Rubrik</th><th></th></tr></thead>
+      <tbody>
+        {% for p in proses_list %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="padding:4px 8px;border-radius:8px;background:var(--p50);color:var(--p700);font-size:10px;font-weight:800">{{ p.dokumen_cv.format_file|upper }}</span>
+              <strong>{{ p.dokumen_cv.nama_file_asli }}</strong>
+            </div>
+          </td>
+          <td>{{ p.waktu_mulai|fmt_dt }}</td>
+          <td><span class="badge badge-info">{{ p.model_ai }}</span></td>
+          <td><span class="badge badge-aktif" style="font-size:13px">{{ p.hasil_evaluasi.skor_total }}/100</span></td>
+          <td style="text-align:right"><a class="btn btn-outline btn-sm" href="/analisis/{{ p.id_proses_cv }}">Buka Laporan →</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

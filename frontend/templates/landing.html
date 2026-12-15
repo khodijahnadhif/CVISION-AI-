@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<section class="wrap anim-in" style="padding-top:18px;padding-bottom:48px">
+  <div class="grid g2" style="align-items:center;gap:44px">
+    <div>
+      <p class="eyebrow"><span class="pulse-dot"></span> Analisis CV Berbasis AI · Optical Clarity</p>
+      <h1 style="font-size:clamp(42px,5.8vw,64px);line-height:1.03">Lihat CV Anda<br><span class="marker">dengan lebih jernih.</span></h1>
+      <p style="margin:20px 0 26px;font-size:17px;color:var(--n800);max-width:530px">Unggah CV PDF atau DOCX, dapatkan skor 0–100 dari 4 kriteria rubrik berbobot, ekstraksi riwayat pendidikan & pengalaman, serta rekomendasi perusahaan aktif dengan 4 sub-skor kecocokan.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="/daftar">Analisis CV Saya →</a>
+        <a class="btn btn-outline" href="#perjalanan">Jelajahi Alur 01–05</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;padding-top:18px;border-top:1px solid var(--n200);max-width:460px">
+        <div class="card" style="padding:12px 14px;border-radius:18px"><div style="font-size:11px;color:var(--n700)">Format Berkas</div><div style="font:700 18px var(--serif);color:var(--p700)">PDF · DOCX</div></div>
+        <div class="card" style="padding:12px 14px;border-radius:18px"><div style="font-size:11px;color:var(--n700)">Maks. Ukuran</div><div style="font:700 18px var(--serif);color:var(--p700)">5 MB Privat</div></div>
+        <div class="card" style="padding:12px 14px;border-radius:18px"><div style="font-size:11px;color:var(--n700)">Kirim Otomatis</div><div style="font:700 18px var(--serif);color:var(--p700)">Tidak Ada</div></div>
+      </div>
+    </div>
+
+    <!-- Multi-layer Animated CV Stage -->
+    <div style="position:relative;padding:24px 10px">
+      <div class="art-orb" style="width:340px;height:340px;left:50%;top:50%;margin-left:-170px;margin-top:-170px;border-color:rgba(92,105,163,.28)"></div>
+      <!-- Back floating file sheet -->
+      <div class="float-alt" style="position:absolute;left:18px;top:38px;width:190px;height:250px;border-radius:20px;background:linear-gradient(135deg,var(--p700),var(--p800));opacity:.92;padding:16px;color:#fff;box-shadow:var(--lift)">
+        <div style="font-size:10px;color:var(--s300);font-weight:700;letter-spacing:.12em">BERKAS #01</div>
+        <div style="font:700 14px var(--serif);margin-top:4px">Portofolio.docx</div>
+        <div style="height:4px;width:65%;background:rgba(255,255,255,.22);border-radius:9px;margin-top:14px"></div>
+        <div style="height:4px;width:85%;background:rgba(255,255,255,.16);border-radius:9px;margin-top:8px"></div>
+      </div>
+
+      <!-- Main scanned CV sheet -->
+      <div class="cv-mock float-slow" style="position:relative;z-index:2">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span class="badge badge-info" style="font-size:10px">CV_Pelamar.pdf</span>
+          <span style="font-size:10px;font-weight:700;color:var(--ok)">● Memindai AI</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center"><div style="width:42px;height:42px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font:700 16px var(--serif)">CV</div><div style="flex:1"><div class="cv-line" style="width:68%;background:var(--n800)"></div><div class="cv-line" style="width:42%"></div></div></div>
+        <div style="height:2px;background:var(--p700);margin:14px 0"></div>
+        <div class="cv-line" style="width:34%;background:var(--p700)"></div><div class="cv-line"></div><div class="cv-line" style="width:88%"></div>
+        <div class="cv-line" style="width:42%;background:var(--t500);margin-top:16px"></div><div class="cv-line"></div><div class="cv-line" style="width:80%"></div><div class="cv-line" style="width:65%"></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:14px">
+          <span class="badge badge-aktif" style="font-size:10px">Python</span>
+          <span class="badge badge-info" style="font-size:10px">SQL</span>
+          <span class="badge badge-info" style="font-size:10px">HTML/CSS</span>
+        </div>
+        <div class="cv-scan"></div>
+      </div>
+
+      <!-- Floating Score Pill Top-Right -->
+      <div class="card float-alt" style="position:absolute;right:4px;top:14px;z-index:3;padding:10px 14px;border-radius:18px;background:var(--p800);color:#fff;border-color:var(--p600)">
+        <div style="font-size:10px;color:var(--s300);font-weight:700;letter-spacing:.12em">SKOR RUBRIK</div>
+        <div style="font:700 26px var(--serif);color:#fff;line-height:1.05"><span data-count="88">88</span><small style="font-size:13px;color:var(--s300)">/100</small></div>
+      </div>
+
+      <!-- Floating Match Pill Bottom-Right -->
+      <div class="card float-slow" style="position:absolute;right:0;bottom:6px;z-index:3;padding:12px 16px;border-radius:18px;max-width:225px;animation-delay:-2s">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--t700);text-transform:uppercase">Rekomendasi Cocok</div>
+        <div style="font:700 16px var(--serif);color:var(--p700);margin-top:2px">Frontend Developer</div>
+        <div style="margin-top:4px"><span class="badge badge-aktif">91% Cocok</span> <small style="font-size:11px;color:var(--n700)">Aktif</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section style="border-block:1px solid var(--n200);background:rgba(255,255,255,.82);padding:16px 0;backdrop-filter:blur(6px)">
+  <div class="marquee"><div class="marquee-track">
+    {% for s in skills + skills %}<span class="chip blue">✦ {{ s }}</span>{% endfor %}
+  </div></div>
+  {% if companies %}
+  <div class="marquee"><div class="marquee-track rev">
+    {% for c in companies + companies %}<span class="chip wine">🏢 {{ c.nama_perusahaan }} · {{ c.bidang_industri }}</span>{% endfor %}
+  </div></div>
+  {% endif %}
+</section>
+
+<!-- INTERACTIVE STEP JOURNEY (01..05) -->
+<section id="perjalanan" class="wrap" style="padding-top:68px;padding-bottom:36px">
+  <div class="card" style="padding:32px;background:linear-gradient(135deg,#fff 0%,var(--p50) 55%,var(--t50) 100%)">
+    <div class="grid g2" style="align-items:center;gap:32px;min-height:290px">
+      <div>
+        <p class="eyebrow" id="j-step">LANGKAH 01 · UNGGAH & PERSETUJUAN</p>
+        <h2 id="j-title" style="font-size:38px;line-height:1.08">Unggah CV Privat, <span class="marker">Persetujuan Tercatat.</span></h2>
+        <p id="j-desc" style="color:var(--n800);margin:14px 0 22px;font-size:15px">Pilih atau tarik berkas PDF/DOCX maksimal 5 MB. Setiap persetujuan pemrosesan AI otomatis dicatat pada database untuk privasi yang transparan.</p>
+        <a class="btn btn-primary btn-sm" id="j-cta" href="/daftar">Coba Sekarang →</a>
+      </div>
+      <div id="j-visual" class="card" style="background:linear-gradient(135deg,var(--p800),var(--p700));color:#fff;border-color:var(--p600)"></div>
+    </div>
+
+    <div id="j-bar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--n200)">
+      <button type="button" class="j-btn" data-idx="0" style="text-align:left;background:none;border:0;border-top:3px solid var(--p700);padding:10px 4px 0;cursor:pointer"><small style="color:var(--t700);font-weight:700">01</small><div style="font-weight:700;color:var(--p700);font-size:13px">Unggah CV</div></button>
+      <button type="button" class="j-btn" data-idx="1" style="text-align:left;background:none;border:0;border-top:3px solid var(--n200);padding:10px 4px 0;cursor:pointer"><small style="color:var(--n700);font-weight:700">02</small><div style="font-weight:600;color:var(--n700);font-size:13px">Ekstraksi AI</div></button>
+      <button type="button" class="j-btn" data-idx="2" style="text-align:left;background:none;border:0;border-top:3px solid var(--n200);padding:10px 4px 0;cursor:pointer"><small style="color:var(--n700);font-weight:700">03</small><div style="font-weight:600;color:var(--n700);font-size:13px">Skor Rubrik</div></button>
+      <button type="button" class="j-btn" data-idx="3" style="text-align:left;background:none;border:0;border-top:3px solid var(--n200);padding:10px 4px 0;cursor:pointer"><small style="color:var(--n700);font-weight:700">04</small><div style="font-weight:600;color:var(--n700);font-size:13px">Rekomendasi</div></button>
+      <button type="button" class="j-btn" data-idx="4" style="text-align:left;background:none;border:0;border-top:3px solid var(--n200);padding:10px 4px 0;cursor:pointer"><small style="color:var(--n700);font-weight:700">05</small><div style="font-weight:600;color:var(--n700);font-size:13px">Template CV</div></button>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR UNGGULAN -->
+<section id="cara-kerja" class="wrap" style="padding-block:48px">
+  <div class="grid g2" style="align-items:end;margin-bottom:28px">
+    <div><p class="eyebrow">Keunggulan Sistem</p><h2 style="font-size:40px;line-height:1.06">Analisis Lengkap untuk <span class="marker">Setiap Pelamar.</span></h2></div>
+    <p style="color:var(--n800);margin:0">Dari ekstraksi riwayat pendidikan & pengalaman, evaluasi rubrik 4 aspek, hingga rekomendasi perusahaan aktif — tanpa fitur kirim CV otomatis.</p>
+  </div>
+  <div class="grid g4">
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:12px">
+      <div style="height:96px;border-radius:18px;background:linear-gradient(135deg,var(--p700),var(--p500));color:var(--s300);display:grid;place-items:center;position:relative;overflow:hidden">
+        <div class="float-slow" style="background:#fff;color:var(--p700);padding:8px 14px;border-radius:12px;font:700 12px var(--sans);box-shadow:var(--shadow)">PDF / DOCX → AI</div>
+      </div>
+      <h3 style="font-size:20px">Pemindaian Gemini</h3>
+      <p style="font-size:13px;color:var(--n800);margin:0;flex:1">Mengekstrak teks, pendidikan, pengalaman kerja, dan keterampilan terstruktur.</p>
+      <a href="/daftar" style="font-size:13px;font-weight:700;color:var(--p700);text-decoration:none">Mulai pindai →</a>
+    </article>
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:12px">
+      <div style="height:96px;border-radius:18px;background:linear-gradient(135deg,var(--s100),var(--s300));color:var(--p800);display:grid;place-items:center">
+        <div class="float-alt" style="background:var(--p800);color:var(--s300);padding:8px 14px;border-radius:999px;font:700 15px var(--serif)">88 / 100 · ATS</div>
+      </div>
+      <h3 style="font-size:20px">Rubrik 4 Kriteria</h3>
+      <p style="font-size:13px;color:var(--n800);margin:0;flex:1">Skor ATS, relevansi pengalaman, dampak terukur, dan kelengkapan skill berbobot.</p>
+      <a href="/daftar" style="font-size:13px;font-weight:700;color:var(--p700);text-decoration:none">Lihat penilaian →</a>
+    </article>
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:12px">
+      <div style="height:96px;border-radius:18px;background:linear-gradient(135deg,var(--t700),var(--t500));color:#fff;display:grid;place-items:center">
+        <div class="float-slow" style="background:#fff;color:var(--t800);padding:8px 12px;border-radius:12px;font:700 12px var(--sans)">91% Cocok · Aktif</div>
+      </div>
+      <h3 style="font-size:20px">Sub-Skor Rekomendasi</h3>
+      <p style="font-size:13px;color:var(--n800);margin:0;flex:1">Hanya perusahaan aktif terverifikasi Super Admin dengan rincian 4 sub-skor.</p>
+      <a href="/masuk" style="font-size:13px;font-weight:700;color:var(--p700);text-decoration:none">Cek kecocokan →</a>
+    </article>
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:12px">
+      <div style="height:96px;border-radius:18px;background:linear-gradient(135deg,var(--n100),var(--p50));display:grid;place-items:center">
+        <div class="float-alt" style="background:var(--p700);color:#fff;padding:8px 14px;border-radius:12px;font:700 12px var(--sans)">⬇ DOCX · PDF</div>
+      </div>
+      <h3 style="font-size:20px">Template Siap Pakai</h3>
+      <p style="font-size:13px;color:var(--n800);margin:0;flex:1">Unduh kerangka CV siap edit dan analisis ulang untuk melihat peningkatan skor.</p>
+      <a href="/template" style="font-size:13px;font-weight:700;color:var(--p700);text-decoration:none">Buka galeri →</a>
+    </article>
+  </div>
+</section>
+
+{% if tpls %}
+<section class="wrap" style="padding-bottom:60px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:22px">
+    <div><p class="eyebrow">Template CV</p><h2 style="font-size:36px">Mulai dari <span class="marker">kerangka rapi</span></h2></div>
+    <a class="btn btn-outline btn-sm" href="/template">Semua template →</a>
+  </div>
+  <div class="grid g3">
+    {% for t in tpls %}
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:12px">
+      <div class="mini-cv gaya-{{ t.gaya }}">
+        <div class="mc-sheet">
+          <div class="mc-bar" style="height:8px;width:52%;border-radius:9px;margin-bottom:6px"></div>
+          <div style="height:4px;width:78%;background:var(--n200);border-radius:9px;margin-bottom:10px"></div>
+          <div class="mc-bar" style="height:3px;width:34%;border-radius:9px;opacity:.75;margin-bottom:5px"></div>
+          <div style="height:4px;width:94%;background:var(--n100);border-radius:9px;margin-bottom:4px"></div>
+          <div style="height:4px;width:82%;background:var(--n100);border-radius:9px;margin-bottom:9px"></div>
+          <div class="mc-bar" style="height:3px;width:40%;border-radius:9px;opacity:.75;margin-bottom:5px"></div>
+          <div style="height:4px;width:88%;background:var(--n100);border-radius:9px"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="badge badge-info">{{ t.kategori }}</span>
+        <small style="font-size:11px;color:var(--n700);text-transform:capitalize">Gaya {{ t.gaya }}</small>
+      </div>
+      <h3 style="font-size:20px">{{ t.nama }}</h3>
+      <p style="font-size:14px;color:var(--n800);margin:0;flex:1">{{ t.deskripsi }}</p>
+      <a class="btn btn-accent btn-sm" href="/masuk">Masuk untuk unduh</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="wrap" style="max-width:960px">
+  {% include "_support_card.html" %}
+</div>
+
+<script>
+const JOURNEY = [
+  { step:"LANGKAH 01 · UNGGAH & PERSETUJUAN", title:'Unggah CV Privat, <span class="marker">Persetujuan Tercatat.</span>', desc:"Tarik & lepas file PDF/DOCX maks. 5 MB. Berkas disimpan privat dan persetujuan AI dicatat di tabel persetujuan_data.", cta:"Unggah CV Sekarang →", href:"/daftar",
+    vis:'<div style="font-size:12px;color:var(--s300);font-weight:700;margin-bottom:10px">● PROSES UNGGAH PRIVAT</div><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:13px"><strong>CV_Pelamar.pdf</strong> · 248 KB<div style="margin-top:8px;color:var(--s300)">✓ Validasi magic-bytes PDF<br>✓ Persetujuan AI tercatat<br>✓ Ekstraksi teks Python siap</div></div>' },
+  { step:"LANGKAH 02 · EKSTRAKSI TERSTRUKTUR", title:'Pendidikan, Pengalaman & <span class="marker">Skill Terekstrak.</span>', desc:"Gemini AI memetakan riwayat pendidikan, riwayat pengalaman kerja, dan daftar keterampilan langsung ke tabel relasional.", cta:"Lihat Cara Kerja →", href:"/daftar",
+    vis:'<div style="font-size:12px;color:var(--s300);font-weight:700;margin-bottom:10px">● HASIL EKSTRAKSI CV</div><div style="display:grid;gap:8px;font-size:13px"><div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px">🎓 S1 Teknik Informatika · IPK 3.78</div><div style="background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px">💼 Frontend Developer (2024–2026)</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-aktif">Python</span><span class="badge badge-aktif">HTML/CSS</span><span class="badge badge-aktif">SQL</span></div></div>' },
+  { step:"LANGKAH 03 · RUBRIK EVALUASI", title:'Skor 0–100 dengan <span class="marker">4 Kriteria Berbobot.</span>', desc:"Bukan sekadar angka acak: setiap CV dinilai berdasarkan rubrik aktif (ATS 25%, Pengalaman 30%, Dampak 20%, Keterampilan 25%).", cta:"Cek Skor CV Anda →", href:"/daftar",
+    vis:'<div style="display:flex;align-items:center;gap:18px"><div style="width:92px;height:92px;border-radius:50%;background:var(--s300);color:var(--p800);display:grid;place-items:center;font:700 32px var(--serif);flex-shrink:0">88</div><div style="font-size:12px;display:grid;gap:6px;flex:1"><div>ATS (25%): <strong>90</strong></div><div>Pengalaman (30%): <strong>86</strong></div><div>Dampak (20%): <strong>82</strong></div><div>Keterampilan (25%): <strong>92</strong></div></div></div>' },
+  { step:"LANGKAH 04 · REKOMENDASI TERVERIFIKASI", title:'Perusahaan Aktif, <span class="marker">4 Sub-Skor Jelas.</span>', desc:"Hanya lowongan terbuka dari perusahaan aktif yang diverifikasi Super Admin. Tanpa kirim lamaran otomatis — Anda melamar lewat situs resmi.", cta:"Masuk untuk Melihat →", href:"/masuk",
+    vis:'<div style="background:rgba(255,255,255,.08);border-radius:14px;padding:14px;font-size:13px"><div style="display:flex;justify-content:space-between"><strong>Frontend Developer</strong><span class="badge badge-aktif">91%</span></div><div style="color:var(--p200);font-size:12px;margin:4px 0 10px">Nusantara Digital Labs · Aktif Terverifikasi</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--s300)"><span>Skill: 94%</span><span>Pengalaman: 88%</span><span>Pendidikan: 90%</span><span>Preferensi: 92%</span></div></div>' },
+  { step:"LANGKAH 05 · TEMPLATE SIAP UNDUH", title:'Rapikan CV dengan <span class="marker">Template DOCX & PDF.</span>', desc:"Pilih kategori Korporat, Teknologi, Kreatif, atau Fresh Graduate, unduh berkasnya, lalu analisis ulang untuk melihat skor naik.", cta:"Buka Galeri Template →", href:"/template",
+    vis:'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px"><div style="background:#fff;color:var(--p700);padding:12px;border-radius:12px"><strong>Klasik Rapi</strong><div style="color:var(--n700);margin-top:4px">Korporat · ATS</div><span class="badge badge-aktif" style="margin-top:8px">DOCX · PDF</span></div><div style="background:#fff;color:var(--p700);padding:12px;border-radius:12px"><strong>Modern Biru</strong><div style="color:var(--n700);margin-top:4px">Teknologi</div><span class="badge badge-info" style="margin-top:8px">DOCX · PDF</span></div></div>' }
+];
+let jIdx = 0;
+function renderJourney(idx){
+  jIdx = idx;
+  const s = JOURNEY[idx];
+  document.getElementById("j-step").textContent = s.step;
+  document.getElementById("j-title").innerHTML = s.title;
+  document.getElementById("j-desc").textContent = s.desc;
+  const cta = document.getElementById("j-cta"); cta.textContent = s.cta; cta.href = s.href;
+  document.getElementById("j-visual").innerHTML = s.vis;
+  document.querySelectorAll(".j-btn").forEach((b, i) => {
+    b.style.borderTopColor = i === idx ? "#421920" : "#E2DDD6";
+    b.querySelector("div").style.color = i === idx ? "#421920" : "#555252";
+    b.querySelector("small").style.color = i === idx ? "#3D487A" : "#888484";
+  });
+}
+document.querySelectorAll(".j-btn").forEach(b => b.addEventListener("click", () => renderJourney(Number(b.dataset.idx))));
+renderJourney(0);
+setInterval(() => renderJourney((jIdx + 1) % JOURNEY.length), 6000);
+</script>
+{% endblock %}

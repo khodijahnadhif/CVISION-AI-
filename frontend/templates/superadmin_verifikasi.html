@@ -1,0 +1,48 @@
+{% extends "base_dash.html" %}
+{% block title %}Verifikasi Perusahaan{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: GERBANG VERIFIKASI & KEPATUHAN -->
+<section class="page-hero hero-plum">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Gerbang Kepatuhan Mitra</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Verifikasi <span style="color:var(--s300)">Perusahaan</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Periksa kelengkapan informasi dan keabsahan situs resmi sebelum menyetujui perusahaan menjadi <strong>aktif</strong>. Penolakan wajib disertai alasan.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:148px;height:148px"></div>
+    <div class="art-file f-mid" style="overflow:hidden;align-items:center;justify-content:center">
+      <div style="width:42px;height:42px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:20px">🛡️</div>
+      <strong style="font-size:10px;margin-top:4px">{{ waiting|length }} ANTREAN</strong>
+      <div class="cv-scan"></div>
+    </div>
+  </div>
+</section>
+
+{% if not waiting %}
+  <div class="card" style="text-align:center;padding:48px 24px">
+    <div class="float-slow" style="font-size:38px;margin-bottom:8px">✅</div>
+    <h2 style="font-size:24px">Antrean Verifikasi Bersih</h2>
+    <p style="color:var(--n800);margin:6px auto 18px;max-width:420px">Tidak ada perusahaan yang sedang menunggu verifikasi saat ini.</p>
+    <a class="btn btn-outline btn-sm" href="/superadmin/perusahaan">Lihat Semua Perusahaan →</a>
+  </div>
+{% else %}
+  <div style="display:grid;gap:16px">
+    {% for c in waiting %}
+    <article class="card card-hover">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font:700 18px var(--serif)">{{ c.nama_perusahaan[0] }}</div>
+        <div>
+          <h3 style="font-size:22px">{{ c.nama_perusahaan }}</h3>
+          <p style="font-size:13px;color:var(--n700);margin:2px 0 0">{{ c.bidang_industri }} · {{ c.lokasi }} · <a href="{{ c.situs_web }}" target="_blank" style="color:var(--t600)">{{ c.situs_web }} ↗</a></p>
+        </div>
+      </div>
+      <p style="font-size:14px;margin:8px 0 14px">{{ c.deskripsi }}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--n200)">
+        <form method="post" action="/superadmin/perusahaan/status"><input type="hidden" name="id_perusahaan" value="{{ c.id_perusahaan }}" /><input type="hidden" name="to_status" value="aktif" /><button class="btn btn-accent btn-sm" type="submit">✓ Setujui → Aktif</button></form>
+        <form method="post" action="/superadmin/perusahaan/status" style="display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="id_perusahaan" value="{{ c.id_perusahaan }}" /><input type="hidden" name="to_status" value="ditolak" /><input name="alasan" required minlength="5" placeholder="Alasan penolakan (wajib)…" class="input" style="padding:6px 12px;width:250px" /><button class="btn btn-danger btn-sm" type="submit">✕ Tolak</button></form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

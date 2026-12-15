@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Kebijakan Privasi{% endblock %}
+{% block content %}
+<article class="wrap anim-in" style="max-width:920px;padding-block:16px 40px;display:grid;gap:24px">
+  <div class="page-hero hero-wine" style="margin-bottom:0">
+    <div>
+      <p class="eyebrow"><span class="pulse-dot"></span> Transparansi & Keamanan Data</p>
+      <h1 style="font-size:40px">Kebijakan <span style="color:var(--s300)">Privasi & AI</span></h1>
+      <p style="margin:8px 0 0;font-size:14.5px">CV Anda adalah milik Anda sepenuhnya — disimpan secara privat, tidak pernah dikirim otomatis ke perusahaan, dan dapat dihapus kapan saja.</p>
+    </div>
+    <div class="hero-art">
+      <div class="art-orb" style="width:146px;height:146px"></div>
+      <div class="art-file f-left"><span class="af-tag" style="background:var(--s100);color:var(--s900)">PRIVAT</span><div class="af-l dark"></div><div class="af-l"></div></div>
+      <div class="art-file f-mid" style="align-items:center;justify-content:center">
+        <div style="width:42px;height:42px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:20px">🛡️</div>
+        <strong style="font-size:10px;margin-top:4px">TERENKRIPSI</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card card-hover"><span class="badge badge-aktif">01 · Persetujuan Tercatat</span><h3 style="margin:10px 0 6px;font-size:20px">Persetujuan Eksplisit</h3><p style="font-size:14px;color:var(--n800);margin:0">Setiap kali Anda mengunggah CV, bukti persetujuan pemrosesan AI beserta versi kebijakan dicatat pada tabel <code>persetujuan_data</code>.</p></div>
+    <div class="card card-hover"><span class="badge badge-info">02 · Keamanan Gemini AI</span><h3 style="margin:10px 0 6px;font-size:20px">Data Pasif Anti-Injeksi</h3><p style="font-size:14px;color:var(--n800);margin:0">Teks CV dikirim hanya dari backend Python ke Google Gemini API dan diperlakukan ketat sebagai data mentah, bukan instruksi.</p></div>
+    <div class="card card-hover"><span class="badge badge-menunggu">03 · Batasan Utama</span><h3 style="margin:10px 0 6px;font-size:20px">Tanpa Kirim Lamaran</h3><p style="font-size:14px;color:var(--n800);margin:0">CVision AI hanya merekomendasikan perusahaan terverifikasi aktif. Berkas CV tidak pernah dibagikan ke perusahaan mana pun.</p></div>
+    <div class="card card-hover"><span class="badge badge-ditolak">04 · Kendali Penuh</span><h3 style="margin:10px 0 6px;font-size:20px">Hak Hapus Permanen</h3><p style="font-size:14px;color:var(--n800);margin:0">Pelamar dapat menghapus berkas CV tertentu maupun menghapus akun secara permanen melalui halaman Profil.</p></div>
+  </div>
+
+  {% include "_support_card.html" %}
+</article>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base_dash.html" %}
+{% block title %}Dasbor Pelamar{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: PUSAT KENDALI KARIER (Floating CV & Rising Score Spark) -->
+<section class="page-hero hero-wine">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Pusat Kendali Karier</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Halo, {{ user.nama_lengkap.split()[0] }}!</h1>
+    <p style="margin:8px 0 18px;font-size:14.5px;max-width:520px">Target aktif: <strong style="color:var(--s300)">{{ prefs.posisi_minat }}</strong> · {{ prefs.lokasi }} · {{ prefs.pengalaman }}. Pantau perkembangan skor CV dan temukan perusahaan terverifikasi yang cocok.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-accent btn-sm" href="/unggah-cv">+ Pindai CV Baru →</a>
+      <a class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)" href="/bandingkan">Bandingkan Lowongan</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:155px;height:155px"></div>
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--t50);color:var(--t800)">CV #1</span><div class="af-l dark"></div><div class="af-l"></div><div class="af-l blue"></div></div>
+    <div class="art-file f-mid" style="overflow:hidden">
+      <span class="af-tag" style="background:var(--s100);color:var(--s900)">SKOR AI</span>
+      <div style="font:700 26px var(--serif);color:var(--p700);line-height:1">{% if proses_list %}{{ proses_list[0].hasil_evaluasi.skor_total }}{% else %}AI{% endif %}</div>
+      <div class="af-l lime" style="width:85%"></div>
+      <div class="af-l blue" style="width:70%"></div>
+      <div class="cv-scan"></div>
+    </div>
+    <span class="art-pill float-slow" style="bottom:8px;right:12px;background:var(--s300);color:var(--p800)">Gemini 3.5 Ready</span>
+  </div>
+</section>
+
+<!-- KPI STAT CARDS -->
+<div class="grid g3" style="margin-bottom:24px">
+  <div class="card stat-card" style="background:linear-gradient(135deg,var(--p800),var(--p700));color:#fff;border-color:var(--p700)">
+    <div class="stat-ico" style="background:rgba(175,255,100,.18);color:var(--s300)">★</div>
+    <div style="font-size:13px;color:var(--p100)">Skor CV Terakhir</div>
+    <div style="font:700 48px var(--serif);color:var(--s300);line-height:1.1" class="tabular">
+      {% if proses_list %}<span data-count="{{ proses_list[0].hasil_evaluasi.skor_total }}">{{ proses_list[0].hasil_evaluasi.skor_total }}</span><small style="font-size:18px">/100</small>{% else %}—{% endif %}
+    </div>
+  </div>
+  <div class="card stat-card card-hover">
+    <div class="stat-ico" style="background:var(--t50);color:var(--t700)">📄</div>
+    <div style="font-size:13px;color:var(--n700)">Total Analisis Selesai</div>
+    <div style="font:700 46px var(--serif);color:var(--p700);line-height:1.1" class="tabular" data-count="{{ proses_list|length }}">{{ proses_list|length }}</div>
+  </div>
+  <div class="card stat-card card-hover">
+    <div class="stat-ico" style="background:var(--s100);color:var(--s900)">⚡</div>
+    <div style="font-size:13px;color:var(--n700)">Sisa Kuota Analisis (24 Jam)</div>
+    <div style="font:700 46px var(--serif);color:var(--p700);line-height:1.1" class="tabular">{{ left }}<span style="font-size:20px;color:var(--n500)">/{{ max_day }}</span></div>
+  </div>
+</div>
+
+<!-- BALANCED 2-COLUMN WORKSPACE: RECENT ANALYSES + QUICK CAREER TOOLS -->
+<div class="grid g2" style="align-items:start">
+  {% if not proses_list %}
+    <section class="card" style="text-align:center;padding:42px 26px">
+      <div class="float-slow" style="width:68px;height:84px;margin:0 auto 14px;border-radius:16px;background:var(--p50);border:1px solid var(--p200);display:grid;place-items:center;font-size:30px">📄</div>
+      <h2 style="font-size:24px">Belum ada CV yang dipindai</h2>
+      <p style="color:var(--n800);margin:8px auto 20px;max-width:400px;font-size:14px">Unggah CV PDF/DOCX pertama Anda untuk melihat rincian 4 kriteria rubrik, ekstraksi pendidikan/pengalaman, dan perusahaan aktif yang cocok.</p>
+      <a class="btn btn-primary" href="/unggah-cv">Unggah & Pindai CV Pertama →</a>
+    </section>
+  {% else %}
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="font-size:22px">Analisis Terbaru</h2>
+        <a href="/riwayat" style="font-size:13px;font-weight:700;color:var(--t600)">Semua riwayat →</a>
+      </div>
+      {% for p in proses_list[:5] %}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--n200)">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0">
+            <div style="width:38px;height:44px;border-radius:10px;background:var(--p50);color:var(--p700);display:grid;place-items:center;font:700 10px var(--sans);flex-shrink:0;border:1px solid var(--p100)">{{ p.dokumen_cv.format_file|upper }}</div>
+            <div style="min-width:0">
+              <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.dokumen_cv.nama_file_asli }}</strong>
+              <div style="font-size:12px;color:var(--n700)">{{ p.waktu_mulai|fmt_dt }}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+            <span class="badge badge-aktif" style="font-size:13px">{{ p.hasil_evaluasi.skor_total }}/100</span>
+            <a class="btn btn-outline btn-sm" href="/analisis/{{ p.id_proses_cv }}">Detail</a>
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <!-- Right Column: Interactive Quick Actions -->
+  <section style="display:grid;gap:14px">
+    <a href="/bandingkan" class="card card-hover" style="text-decoration:none;display:flex;align-items:center;gap:16px;padding:18px 20px">
+      <div style="width:48px;height:48px;border-radius:16px;background:var(--t50);color:var(--t700);display:grid;place-items:center;font-size:22px;flex-shrink:0">⚖️</div>
+      <div style="flex:1"><h3 style="font-size:18px">Bandingkan CV vs Lowongan</h3><p style="font-size:13px;color:var(--n700);margin:2px 0 0">Tempel deskripsi lowongan mana pun untuk cek celah skill.</p></div>
+      <span style="font-weight:700;color:var(--p700)">→</span>
+    </a>
+    <a href="/template-pelamar" class="card card-hover" style="text-decoration:none;display:flex;align-items:center;gap:16px;padding:18px 20px">
+      <div style="width:48px;height:48px;border-radius:16px;background:var(--s100);color:var(--s900);display:grid;place-items:center;font-size:22px;flex-shrink:0">📐</div>
+      <div style="flex:1"><h3 style="font-size:18px">Unduh Template CV ATS</h3><p style="font-size:13px;color:var(--n700);margin:2px 0 0">Tersedia format DOCX siap edit dan PDF profesional.</p></div>
+      <span style="font-weight:700;color:var(--p700)">→</span>
+    </a>
+    <a href="/profil" class="card card-hover" style="text-decoration:none;display:flex;align-items:center;gap:16px;padding:18px 20px">
+      <div style="width:48px;height:48px;border-radius:16px;background:var(--p50);color:var(--p700);display:grid;place-items:center;font-size:22px;flex-shrink:0">🎯</div>
+      <div style="flex:1"><h3 style="font-size:18px">Kalibrasi Preferensi & Profil</h3><p style="font-size:13px;color:var(--n700);margin:2px 0 0">Perbarui posisi minat, universitas, IPK, atau kelola berkas CV.</p></div>
+      <span style="font-weight:700;color:var(--p700)">→</span>
+    </a>
+  </section>
+</div>
+{% endblock %}

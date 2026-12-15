@@ -1,0 +1,62 @@
+{% extends "base_dash.html" if is_dash else "base.html" %}
+{% block title %}Template CV{% endblock %}
+{% block content %}
+<div class="{% if not is_dash %}wrap{% endif %} anim-in" style="padding-block:8px">
+  <div class="page-hero hero-forest">
+    <div>
+      <p class="eyebrow"><span class="pulse-dot"></span> Studio Kerangka ATS</p>
+      <h1 style="font-size:38px">Galeri Template <span style="color:var(--s300)">CV</span></h1>
+      <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Pilih tata letak ramah mesin ATS berdasarkan kategori industri, unduh dalam format <strong>DOCX</strong> (siap diedit) atau <strong>PDF</strong>, lalu uji skornya.</p>
+    </div>
+    <div class="hero-art">
+      <div class="art-file f-left"><span class="af-tag" style="background:var(--p50);color:var(--p700)">KLASIK</span><div class="af-l dark"></div><div class="af-l"></div><div class="af-l"></div></div>
+      <div class="art-file f-mid"><span class="af-tag" style="background:var(--t50);color:var(--t800)">MODERN</span><div class="af-l blue"></div><div class="af-l"></div><div class="af-l lime"></div><div class="af-l"></div></div>
+      <div class="art-file f-right"><span class="af-tag" style="background:var(--s100);color:var(--s900)">KREATIF</span><div class="af-l lime"></div><div class="af-l"></div><div class="af-l"></div></div>
+    </div>
+  </div>
+
+  <!-- Interactive Category Filter Bar -->
+  {% set cats = tpls|map(attribute='kategori')|unique|list %}
+  <div class="filter-bar" role="group" aria-label="Filter kategori template">
+    <button type="button" class="filter-pill active" data-filter-group="tpl" data-filter-val="semua">Semua ({{ tpls|length }})</button>
+    {% for cat in cats %}
+      <button type="button" class="filter-pill" data-filter-group="tpl" data-filter-val="{{ cat }}">{{ cat }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="grid g3">
+    {% for t in tpls %}
+    <article class="card card-hover" data-filter-item="tpl" data-cat="{{ t.kategori }}" style="display:flex;flex-direction:column;gap:13px">
+      <div class="mini-cv gaya-{{ t.gaya }}">
+        <div class="mc-sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+            <div class="mc-bar" style="height:8px;width:54%;border-radius:9px"></div>
+            <span style="font-size:9px;font-weight:700;color:var(--n700);text-transform:uppercase">{{ t.gaya }}</span>
+          </div>
+          <div style="height:4px;width:76%;background:var(--n200);border-radius:9px;margin-bottom:10px"></div>
+          <div class="mc-bar" style="height:3px;width:36%;border-radius:9px;opacity:.8;margin-bottom:5px"></div>
+          <div style="height:4px;width:94%;background:var(--n100);border-radius:9px;margin-bottom:4px"></div>
+          <div style="height:4px;width:82%;background:var(--n100);border-radius:9px;margin-bottom:9px"></div>
+          <div class="mc-bar" style="height:3px;width:42%;border-radius:9px;opacity:.8;margin-bottom:5px"></div>
+          <div style="height:4px;width:88%;background:var(--n100);border-radius:9px"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="badge badge-info">{{ t.kategori }}</span>
+        <span style="font-size:11px;color:var(--ok);font-weight:700">✓ Ramah ATS</span>
+      </div>
+      <h3 style="font-size:20px">{{ t.nama }}</h3>
+      <p style="font-size:13.5px;color:var(--n800);margin:0;flex:1">{{ t.deskripsi }}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px">
+        {% if can_download %}
+          <a class="btn btn-primary btn-sm" href="/api/template/{{ t.id_template }}?format=docx">⬇ DOCX</a>
+          <a class="btn btn-outline btn-sm" href="/api/template/{{ t.id_template }}?format=pdf">⬇ PDF</a>
+        {% else %}
+          <a class="btn btn-accent btn-sm" href="/masuk">Masuk untuk mengunduh →</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

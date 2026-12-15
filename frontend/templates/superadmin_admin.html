@@ -1,0 +1,50 @@
+{% extends "base_dash.html" %}
+{% block title %}Kelola Admin{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: MANAJEMEN TIM ADMIN -->
+<section class="page-hero hero-indigo">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Hak Akses Internal</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Kelola Akun <span style="color:var(--s300)">Admin</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Tambahkan akun Admin baru untuk membantu kurasi data perusahaan, lowongan, dan template CV, atau nonaktifkan aksesnya kapan saja.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--t50);color:var(--t800)">ADMIN</span><div class="af-l blue"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid" style="align-items:center;justify-content:center">
+      <div style="width:42px;height:42px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:20px">🗂️</div>
+      <strong style="font-size:11px;margin-top:4px">{{ admins|length }} ADMIN</strong>
+    </div>
+  </div>
+</section>
+
+<div class="grid g2" style="align-items:start">
+  <form method="post" action="/superadmin/admin" class="card" style="display:grid;gap:14px">
+    <div><p class="eyebrow">Tambah Pengelola</p><h3 style="font-size:21px">Buat Akun Admin Baru</h3></div>
+    <div><label class="label">Nama lengkap</label><input name="nama" required class="input" placeholder="mis. Budi Santoso" /></div>
+    <div><label class="label">Email kerja</label><input name="email" type="email" required class="input" placeholder="admin.baru@cvision.test" /></div>
+    <div><label class="label">Kata sandi awal</label><input name="password" type="password" required minlength="8" class="input" placeholder="Minimal 8 karakter" /></div>
+    {% if error %}<div class="alert-err">{{ error }}</div>{% endif %}
+    <button class="btn btn-primary" type="submit">+ Tambah Admin</button>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Admin</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for a in admins %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:34px;height:34px;border-radius:10px;background:var(--t50);color:var(--t700);display:grid;place-items:center;font-weight:800">{{ a.nama_lengkap[0]|upper }}</div>
+              <div><strong>{{ a.nama_lengkap }}</strong><div style="font-size:12px;color:var(--n700)">{{ a.email }}</div></div>
+            </div>
+          </td>
+          <td><span class="badge badge-{{ a.status_akun }}">{{ a.status_akun }}</span></td>
+          <td style="text-align:right"><form method="post" action="/superadmin/user/{{ a.id_pengguna }}/toggle"><button class="btn btn-outline btn-sm" type="submit">{{ 'Nonaktifkan' if a.status_akun == 'aktif' else 'Aktifkan' }}</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

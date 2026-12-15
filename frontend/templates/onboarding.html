@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Onboarding{% endblock %}
+{% block content %}
+<div class="wrap anim-in" style="max-width:960px;padding-block:16px 48px">
+  <div class="card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));box-shadow:var(--lift)">
+    <!-- Left Dark Stepper & Animated Career Compass -->
+    <aside style="background:linear-gradient(160deg,#1A080B 0%,#421920 60%,#2C355C 100%);color:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+      <div class="art-orb" style="width:210px;height:210px;right:-60px;bottom:-60px"></div>
+      <div>
+        <p class="eyebrow" style="color:var(--s300)"><span class="pulse-dot"></span> Onboarding Pelamar</p>
+        <h1 style="color:#fff;font-size:32px;line-height:1.1">Kalibrasi Kompas <span style="color:var(--s300)">Karier Anda.</span></h1>
+        <p style="color:var(--p100);font-size:14px;margin-top:10px">Preferensi ini disimpan ke tabel <code>preferensi_pelamar</code> & <code>detail_preferensi</code> untuk mempertajam rekomendasi Gemini AI.</p>
+
+        <ol style="list-style:none;padding:0;margin:26px 0;display:grid;gap:14px;font-size:13.5px">
+          <li style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:var(--s300);color:var(--p800);display:grid;place-items:center;font-weight:800">1</span> <strong>Target Posisi Kerja</strong></li>
+          <li style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-weight:700">2</span> Domisili / Mode Kerja</li>
+          <li style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-weight:700">3</span> Tingkat Pengalaman</li>
+        </ol>
+      </div>
+
+      <div class="float-slow" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:12.5px">
+        <strong style="color:var(--s300)">✦ Tips Akurasi:</strong> Anda dapat mengubah preferensi ini kapan saja di menu Profil.
+      </div>
+    </aside>
+
+    <!-- Right Interactive Form with Quick-Pick Chips -->
+    <form method="post" action="/onboarding" style="padding:34px 32px;display:grid;gap:18px;background:#fff">
+      <div>
+        <label class="label" for="posisi">1. Posisi yang diminati</label>
+        <input id="posisi" name="posisi_minat" required class="input" value="{{ prefs.posisi_minat }}" placeholder="mis. Frontend Developer" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          {% for pos in ['Frontend Developer','Backend Python Engineer','Data Analyst','UI/UX Designer','Digital Marketing'] %}
+            <button type="button" class="filter-pill" style="padding:5px 11px;font-size:11.5px" onclick="document.getElementById('posisi').value='{{ pos }}'">{{ pos }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <label class="label" for="lokasi">2. Lokasi target</label>
+        <input id="lokasi" name="lokasi" required class="input" value="{{ prefs.lokasi }}" placeholder="mis. Jakarta atau Remote" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          {% for kota in ['Jakarta','Bandung','Surabaya','Yogyakarta','Remote'] %}
+            <button type="button" class="filter-pill" style="padding:5px 11px;font-size:11.5px" onclick="document.getElementById('lokasi').value='{{ kota }}'">{{ kota }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <label class="label" for="pengalaman">3. Tingkat pengalaman</label>
+        <select id="pengalaman" name="pengalaman" class="input">
+          {% for opt in ['Fresh Graduate', '1-3 tahun', '3-5 tahun', '5+ tahun'] %}
+            <option value="{{ opt }}" {% if prefs.pengalaman == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Simpan Preferensi & Mulai Unggah CV →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

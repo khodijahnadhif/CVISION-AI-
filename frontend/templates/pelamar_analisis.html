@@ -1,0 +1,143 @@
+{% extends "base_dash.html" %}
+{% block title %}Hasil Analisis CV{% endblock %}
+{% block content %}
+{% set ev = proses.hasil_evaluasi %}
+{% set eks = proses.hasil_ekstraksi %}
+<div style="display:grid;gap:22px">
+  <!-- UNIQUE HERO: LAPORAN LENSA EVALUASI CV -->
+  <section class="page-hero hero-plum" style="margin-bottom:0">
+    <div>
+      <a href="/riwayat" style="font-size:12.5px;font-weight:700;color:var(--s300);text-decoration:none">← Kembali ke Riwayat Analisis</a>
+      <h1 style="font-size:clamp(28px,4vw,38px);margin-top:6px">Laporan Lensa <span style="color:var(--s300)">Analisis CV</span></h1>
+      <p style="font-size:13.5px;margin:6px 0 0">{{ proses.dokumen_cv.nama_file_asli }} · {{ proses.waktu_mulai|fmt_dt }} · Model {{ proses.model_ai }}</p>
+      {% if proses.tahap_list %}
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+        {% for t in proses.tahap_list %}
+          <span class="badge" style="background:rgba(175,255,100,.16);color:var(--s300);border:1px solid rgba(175,255,100,.3)">✓ {{ t.nama_tahap }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="hero-art">
+      <div class="art-orb" style="width:150px;height:150px"></div>
+      <div class="float-slow" style="width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--s300) 0 {{ ev.skor_total }}%,rgba(255,255,255,.15) {{ ev.skor_total }}% 100%);display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3)">
+        <div style="width:92px;height:92px;border-radius:50%;background:var(--p800);display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <strong style="font:700 30px var(--serif);color:#fff;line-height:1" data-count="{{ ev.skor_total }}">{{ ev.skor_total }}</strong>
+          <small style="font-size:9px;color:var(--s300);letter-spacing:.14em">SKOR TOTAL</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUBRIC BREAKDOWN -->
+  <section class="card grid g2" style="align-items:center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <div class="ring" style="background:conic-gradient(var(--s300) 0 {{ ev.skor_total }}%,var(--n100) {{ ev.skor_total }}% 100%)">
+        <div class="ring-in"><span class="ring-num tabular" data-count="{{ ev.skor_total }}">{{ ev.skor_total }}</span><span class="ring-lbl">Skor CV</span></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--n800);max-width:340px;margin:4px 0 0">{{ ev.ringkasan_hasil }}</p>
+    </div>
+    <div>
+      <p class="eyebrow">Rincian Rubrik Berbobot</p>
+      <h2 style="font-size:23px;margin-bottom:14px">Evaluasi per Kriteria</h2>
+      <div style="display:grid;gap:13px">
+        {% for n in ev.nilai_list %}
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px"><span>{{ n.nama_aspek }} <small style="color:var(--n700)">(bobot {{ n.bobot_kriteria|int }}%)</small></span><span class="tabular">{{ n.nilai }}/100</span></div>
+          <div class="bar"><i style="width:{{ n.nilai }}%"></i></div>
+          <div style="font-size:12px;color:var(--n700);margin-top:3px">{{ n.catatan_perbaikan }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="grid g2">
+    <section class="card card-hover" style="background:var(--s50);border-color:var(--s200)"><h3 style="margin-bottom:10px">✦ Kelebihan Utama</h3><ul style="padding-left:18px;font-size:14px;margin:0;display:grid;gap:6px">{% for x in ev.kelebihan_json|from_json %}<li>{{ x }}</li>{% endfor %}</ul></section>
+    <section class="card card-hover" style="background:#FEF2F2;border-color:#FECACA"><h3 style="margin-bottom:10px;color:var(--danger)">⚠ Perlu Ditingkatkan</h3><ul style="padding-left:18px;font-size:14px;margin:0;display:grid;gap:6px">{% for x in ev.kekurangan_json|from_json %}<li>{{ x }}</li>{% endfor %}</ul></section>
+    <section class="card"><h3 style="margin-bottom:10px">Keterampilan Terdeteksi</h3><div style="display:flex;flex-wrap:wrap;gap:6px">{% if eks %}{% for rel in eks.keterampilan_rel %}<span class="badge badge-info">{{ rel.keterampilan.nama_keterampilan }}</span>{% endfor %}{% endif %}</div></section>
+    <section class="card"><h3 style="margin-bottom:10px">Keterampilan Perlu Ditambah</h3><div style="display:flex;flex-wrap:wrap;gap:6px">{% for s in ev.keterampilan_kurang_json|from_json %}<span class="badge badge-menunggu">+ {{ s }}</span>{% endfor %}</div></section>
+  </div>
+
+  {% if eks and (eks.pendidikan_list or eks.pengalaman_list) %}
+  <div class="grid g2">
+    <section class="card">
+      <p class="eyebrow">Ekstraksi Terstruktur</p>
+      <h3 style="margin-bottom:12px">🎓 Riwayat Pendidikan CV</h3>
+      {% if eks.pendidikan_list %}
+        {% for pd in eks.pendidikan_list %}
+          <div style="padding:10px 0;border-top:1px solid var(--n200);font-size:14px"><strong>{{ pd.nama_institusi }}</strong><div>{{ pd.jenjang_pendidikan }} {{ pd.program_studi }} {% if pd.tahun_mulai or pd.tahun_selesai %}({{ pd.tahun_mulai }}–{{ pd.tahun_selesai }}){% endif %} {% if pd.ipk_nilai %}· <span class="badge badge-aktif">IPK {{ pd.ipk_nilai }}</span>{% endif %}</div></div>
+        {% endfor %}
+      {% else %}<p style="font-size:13px;color:var(--n700)">Tidak terdeteksi di CV.</p>{% endif %}
+    </section>
+    <section class="card">
+      <p class="eyebrow">Ekstraksi Terstruktur</p>
+      <h3 style="margin-bottom:12px">💼 Riwayat Pengalaman CV</h3>
+      {% if eks.pengalaman_list %}
+        {% for pg in eks.pengalaman_list %}
+          <div style="padding:10px 0;border-top:1px solid var(--n200);font-size:14px"><strong>{{ pg.posisi_jabatan }}</strong> — {{ pg.nama_perusahaan }} {% if pg.tahun_mulai or pg.tahun_selesai %}<small>({{ pg.tahun_mulai }}–{{ pg.tahun_selesai }})</small>{% endif %}<div style="font-size:13px;color:var(--n700);margin-top:3px">{{ pg.deskripsi_pekerjaan }}</div></div>
+        {% endfor %}
+      {% else %}<p style="font-size:13px;color:var(--n700)">Tidak terdeteksi di CV.</p>{% endif %}
+    </section>
+  </div>
+  {% endif %}
+
+  <section class="card">
+    <h3 style="margin-bottom:12px">Saran Perbaikan Per Bagian</h3>
+    <div class="grid g2">
+      {% for s in ev.saran_perbaikan_json|from_json %}
+        <div style="border:1px solid var(--n200);border-radius:16px;padding:14px;background:var(--n50)"><strong>{{ s.bagian }}</strong><p style="font-size:13px;margin:6px 0 0;color:var(--n800)">{{ s.saran }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div>
+        <p class="eyebrow">Rekomendasi Perusahaan Aktif</p>
+        <h2 style="font-size:30px">Perusahaan yang Cocok (Klik kartu untuk 4 sub-skor)</h2>
+      </div>
+      <a class="btn btn-outline btn-sm" href="/template-pelamar">Rapikan dengan Template CV →</a>
+    </div>
+    {% if not recs %}
+      <div class="card" style="text-align:center;padding:36px"><h3>Belum ada perusahaan aktif yang cocok saat ini</h3><p style="font-size:14px;color:var(--n700)">Perusahaan berstatus menunggu/ditangguhkan/ditolak otomatis tidak ditampilkan.</p></div>
+    {% else %}
+      <div style="display:grid;gap:14px">
+        {% for r in recs %}
+        {% set j = r.lowongan %}
+        {% set c = j.perusahaan %}
+        <article class="card match-card {% if loop.first %}open{% endif %}">
+          <div class="match-head" data-toggle-match>
+            <div style="width:64px;height:64px;border-radius:18px;background:var(--s300);color:var(--p800);display:grid;place-items:center;text-align:center;font-family:var(--serif);flex-shrink:0">
+              <span><b style="font-size:22px">{{ r.skor_kecocokan }}</b><br><small style="font:700 9px var(--sans)">% cocok</small></span>
+            </div>
+            <div style="flex:1;min-width:0">
+              <h3 style="font-size:20px">{{ j.judul_posisi }}</h3>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--n700)">{{ c.nama_perusahaan }} · {{ c.bidang_industri }} · {{ j.lokasi }}</p>
+            </div>
+            <form method="post" action="/favorit/{{ c.id_perusahaan }}">
+              <button type="submit" class="btn btn-sm {% if c.id_perusahaan in fav_ids %}btn-primary{% else %}btn-ghost{% endif %}">{% if c.id_perusahaan in fav_ids %}♥ Tersimpan{% else %}♡ Simpan{% endif %}</button>
+            </form>
+          </div>
+          <div class="match-body">
+            <div class="grid g4" style="margin-bottom:14px;gap:10px">
+              <div style="background:#fff;border:1px solid var(--n200);border-radius:12px;padding:10px"><div style="font-size:11px;color:var(--n700)">Kesesuaian Skill</div><strong style="font-size:18px;color:var(--p700)" class="tabular">{{ r.skor_kesesuaian_skill }}%</strong></div>
+              <div style="background:#fff;border:1px solid var(--n200);border-radius:12px;padding:10px"><div style="font-size:11px;color:var(--n700)">Pengalaman</div><strong style="font-size:18px;color:var(--p700)" class="tabular">{{ r.skor_kesesuaian_pengalaman }}%</strong></div>
+              <div style="background:#fff;border:1px solid var(--n200);border-radius:12px;padding:10px"><div style="font-size:11px;color:var(--n700)">Pendidikan</div><strong style="font-size:18px;color:var(--p700)" class="tabular">{{ r.skor_kesesuaian_pendidikan }}%</strong></div>
+              <div style="background:#fff;border:1px solid var(--n200);border-radius:12px;padding:10px"><div style="font-size:11px;color:var(--n700)">Preferensi Kerja</div><strong style="font-size:18px;color:var(--p700)" class="tabular">{{ r.skor_preferensi_kerja }}%</strong></div>
+            </div>
+            <p style="margin:0 0 10px;font-size:14px"><strong>Mengapa cocok:</strong> {{ r.alasan_kecocokan }}</p>
+            {% set kurang = r.keterampilan_kurang_json|from_json %}
+            {% if kurang %}
+              <div style="margin-bottom:10px;font-size:13px"><strong>Keterampilan kurang:</strong> {% for k in kurang %}<span class="badge badge-menunggu">{{ k }}</span> {% endfor %}</div>
+            {% endif %}
+            <a class="btn btn-outline btn-sm" href="{{ c.situs_web }}" target="_blank" rel="noopener noreferrer">Situs Resmi Perusahaan ↗</a>
+            <p style="font-size:12px;color:var(--n700);margin:10px 0 0">CVision AI hanya merekomendasikan. Tidak ada tombol kirim CV atau lamaran otomatis.</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

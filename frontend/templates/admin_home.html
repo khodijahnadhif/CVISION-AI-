@@ -1,0 +1,45 @@
+{% extends "base_dash.html" %}
+{% block title %}Ringkasan Admin{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: MEJA KURASI ADMIN -->
+<section class="page-hero hero-indigo">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Meja Kurasi Konten & Lowongan</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Halo, {{ user.nama_lengkap.split()[0] }}</h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Kelola profil perusahaan, kualifikasi keterampilan lowongan, serta katalog template CV. Data perusahaan baru otomatis masuk ke antrean verifikasi Super Admin.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-file f-left"><span class="af-tag" style="background:#FEF3C7;color:var(--warn)">MENUNGGU</span><div class="af-l dark"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid"><span class="af-tag" style="background:var(--s100);color:var(--s900)">KURASI</span><div class="af-l blue"></div><div class="af-l lime"></div><div class="af-l"></div></div>
+    <div class="art-file f-right"><span class="af-tag" style="background:var(--t50);color:var(--t800)">TEMPLATE</span><div class="af-l dark"></div><div class="af-l"></div></div>
+  </div>
+</section>
+
+<div class="grid g4" style="margin-bottom:24px">
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:var(--s100);color:var(--s900)">🏢</div><div style="font-size:13px;color:var(--n700)">Perusahaan Aktif</div><div style="font:700 44px var(--serif);color:var(--p700)" data-count="{{ stats.aktif }}">{{ stats.aktif }}</div></div>
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:#FEF3C7;color:var(--warn)">⏳</div><div style="font-size:13px;color:var(--n700)">Menunggu Verifikasi</div><div style="font:700 44px var(--serif);color:var(--warn)" data-count="{{ stats.menunggu }}">{{ stats.menunggu }}</div></div>
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:var(--t50);color:var(--t700)">💼</div><div style="font-size:13px;color:var(--n700)">Lowongan Terbuka</div><div style="font:700 44px var(--serif);color:var(--p700)" data-count="{{ stats.lowongan }}">{{ stats.lowongan }}</div></div>
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:var(--p50);color:var(--p700)">📐</div><div style="font-size:13px;color:var(--n700)">Template Aktif</div><div style="font:700 44px var(--serif);color:var(--p700)" data-count="{{ stats.template }}">{{ stats.template }}</div></div>
+</div>
+
+{% if rejected %}
+<div class="card" style="background:#FEF2F2;border-color:#FECACA;margin-bottom:22px">
+  <h3 style="color:var(--danger);margin-bottom:8px">⚠ Perusahaan Ditolak (Perlu Perbaikan Data)</h3>
+  <ul style="padding-left:18px;font-size:14px;margin:0 0 12px">{% for r in rejected %}<li><strong>{{ r.nama_perusahaan }}</strong> — {{ r.alasan_status }}</li>{% endfor %}</ul>
+  <a class="btn btn-primary btn-sm" href="/admin/perusahaan">Perbaiki Sekarang →</a>
+</div>
+{% endif %}
+
+<div class="grid g2">
+  <a href="/admin/perusahaan" class="card card-hover" style="text-decoration:none;display:flex;align-items:center;gap:16px">
+    <div style="width:52px;height:52px;border-radius:16px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:24px;flex-shrink:0">🏢</div>
+    <div style="flex:1"><h3 style="font-size:20px">Kelola Perusahaan & Lowongan</h3><p style="font-size:13.5px;color:var(--n700);margin:4px 0 0">Tambah perusahaan baru, perbarui data yang ditolak, atau buka lowongan beserta syarat skill.</p></div>
+    <span style="font-weight:700;color:var(--p700)">→</span>
+  </a>
+  <a href="/admin/template" class="card card-hover" style="text-decoration:none;display:flex;align-items:center;gap:16px">
+    <div style="width:52px;height:52px;border-radius:16px;background:var(--t50);color:var(--t700);display:grid;place-items:center;font-size:24px;flex-shrink:0">📄</div>
+    <div style="flex:1"><h3 style="font-size:20px">Kelola Katalog Template CV</h3><p style="font-size:13.5px;color:var(--n700);margin:4px 0 0">Tambah tata letak baru (klasik, modern, ringkas, kreatif) atau atur status aktifnya.</p></div>
+    <span style="font-weight:700;color:var(--p700)">→</span>
+  </a>
+</div>
+{% endblock %}

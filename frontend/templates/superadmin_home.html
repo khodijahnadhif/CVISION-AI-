@@ -1,0 +1,92 @@
+{% extends "base_dash.html" %}
+{% block title %}Statistik Super Admin{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: PUSAT KOMANDO & ANALITIK PLATFORM -->
+<section class="page-hero hero-wine">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Pusat Komando Super Admin</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Statistik & <span style="color:var(--s300)">Rubrik Platform</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:530px">Pantau metrik pelamar, sebaran status verifikasi perusahaan, keterampilan yang paling sering terdeteksi di CV, rubrik penilaian aktif, serta sinkronisasi lowongan.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:154px;height:154px"></div>
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--t50);color:var(--t800)">RUBRIK</span><div class="af-l blue"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid" style="align-items:center;justify-content:center">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:20px">📊</div>
+      <strong style="font-size:10px;margin-top:4px">28 TABEL AKTIF</strong>
+    </div>
+    <span class="art-pill float-slow" style="bottom:10px;right:10px;background:var(--s300);color:var(--p800)">{{ persetujuan_count }} Persetujuan AI</span>
+  </div>
+</section>
+
+<div class="grid g4" style="margin-bottom:24px">
+  <div class="card stat-card" style="background:linear-gradient(135deg,var(--p800),var(--p700));color:#fff;border-color:var(--p700)"><div class="stat-ico" style="background:rgba(175,255,100,.18);color:var(--s300)">👥</div><div style="font-size:13px;color:var(--p100)">Total Pelamar</div><div style="font:700 44px var(--serif);color:var(--s300)" data-count="{{ stats.pelamar }}">{{ stats.pelamar }}</div></div>
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:var(--t50);color:var(--t700)">🔎</div><div style="font-size:13px;color:var(--n700)">CV Dianalisis</div><div style="font:700 44px var(--serif);color:var(--p700)" data-count="{{ stats.cv_dianalisis }}">{{ stats.cv_dianalisis }}</div></div>
+  <div class="card stat-card card-hover"><div class="stat-ico" style="background:var(--s100);color:var(--s900)">🏢</div><div style="font-size:13px;color:var(--n700)">Total Perusahaan</div><div style="font:700 44px var(--serif);color:var(--p700)" data-count="{{ stats.total_perusahaan }}">{{ stats.total_perusahaan }}</div></div>
+  <a class="card stat-card card-hover" href="/superadmin/verifikasi" style="text-decoration:none"><div class="stat-ico" style="background:#FEF3C7;color:var(--warn)">🛡️</div><div style="font-size:13px;color:var(--n700)">Menunggu Verifikasi</div><div style="font:700 44px var(--serif);color:var(--warn)" data-count="{{ stats.menunggu }}">{{ stats.menunggu }}</div><div style="font-size:12.5px;font-weight:700;color:var(--t600)">Tinjau antrean →</div></a>
+</div>
+
+{% set total_co = [stats.total_perusahaan, 1]|max %}
+<div class="grid g2" style="margin-bottom:24px">
+  <section class="card">
+    <h3 style="margin-bottom:14px">Sebaran Perusahaan per Status</h3>
+    <div style="display:grid;gap:12px;font-size:13.5px">
+      {% for lbl, val, badge_cls in [('Aktif', stats.aktif, 'aktif'), ('Menunggu Verifikasi', stats.menunggu, 'menunggu'), ('Ditangguhkan', stats.ditangguhkan, 'ditangguhkan'), ('Ditolak', stats.ditolak, 'ditolak')] %}
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>{{ lbl }}</span><span class="badge badge-{{ badge_cls }}">{{ val }}</span></div>
+        <div class="bar"><i style="width:{{ ((val / total_co) * 100)|round|int }}%"></i></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-bottom:14px">Keterampilan Terbanyak di CV Pelamar</h3>
+    {% if not top_skills %}
+      <p style="font-size:13.5px;color:var(--n700)">Belum ada data analisis CV.</p>
+    {% else %}
+      {% set max_sk = [top_skills[0][1], 1]|max %}
+      <div style="display:grid;gap:11px;font-size:13.5px">
+        {% for nama, total in top_skills %}
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>{{ nama }}</strong><span class="badge badge-info">{{ total }} CV</span></div>
+          <div class="bar"><i style="width:{{ ((total / max_sk) * 100)|round|int }}%"></i></div>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+
+<div class="grid g2">
+  {% if rubrik %}
+  <section class="card">
+    <p class="eyebrow">versi_rubrik · kriteria_evaluasi</p>
+    <h3 style="margin-bottom:10px">Rubrik Aktif ({{ rubrik.nama_versi }})</h3>
+    {% for k in rubrik.kriteria_list %}
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:9px 0;border-top:1px solid var(--n200)">
+        <span><strong>{{ k.nama_kriteria }}</strong></span>
+        <span class="badge badge-aktif">Bobot {{ k.bobot|int }}%</span>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <p class="eyebrow">sumber_api_lowongan · riwayat_sinkronisasi</p>
+    <h3 style="margin-bottom:10px">Sumber Lowongan & Sinkronisasi</h3>
+    {% for s in sumber_list %}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:9px 0;border-top:1px solid var(--n200)">
+        <div><strong>{{ s.nama_penyedia }}</strong> ({{ s.jadwal_sinkronisasi }})<div style="color:var(--n700)">{{ s.deskripsi }}</div></div>
+        <form method="post" action="/superadmin/sinkronisasi/{{ s.id_sumber_api }}"><button class="btn btn-outline btn-sm" type="submit">↻ Sinkronkan</button></form>
+      </div>
+    {% endfor %}
+    {% if riwayat_sinkron %}
+      <p style="font-size:12px;font-weight:700;margin:14px 0 6px;color:var(--p700)">Riwayat Sinkronisasi Terbaru ({{ persetujuan_count }} persetujuan data tercatat)</p>
+      {% for rs in riwayat_sinkron %}
+        <div style="font-size:12px;color:var(--n700);padding:5px 0;border-top:1px solid var(--n100)">{{ rs.waktu_mulai|fmt_dt }} · <span class="badge badge-{{ rs.status_sinkronisasi }}">{{ rs.status_sinkronisasi }}</span> · {{ rs.ringkasan }}</div>
+      {% endfor %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

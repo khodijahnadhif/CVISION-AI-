@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}CVision AI{% endblock %} · CVision AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+
+<body>
+  <!-- Royal Optical Atelier — Luxury Formal Animated Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="lux-aurora a1"></div>
+    <div class="lux-aurora a2"></div>
+    <div class="lux-aurora a3"></div>
+    <div class="lux-beam"></div>
+    <div class="amb-ring r1"></div>
+    <div class="amb-ring r2"></div>
+    <div class="amb-ring r3"></div>
+    <div class="amb-doc d1"></div>
+    <div class="amb-doc d2"></div>
+    <div class="amb-doc d3"></div>
+    <div class="amb-doc d4"></div>
+    <div class="amb-doc d5"></div>
+    <div class="amb-crest c1"><i></i> Optical Clarity · AI</div>
+    <div class="amb-crest c2"><i></i> Mitra Terverifikasi</div>
+  </div>
+
+  <header class="pub-header">
+    <nav class="pill-nav" aria-label="Navigasi utama">
+      <a class="logo" href="/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#421920" />
+          <circle cx="14" cy="14" r="6" fill="none" stroke="#AFFF64" stroke-width="2.6" />
+          <path d="M18.5 18.5l6 6" stroke="#AFFF64" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+        CVision<span style="color:var(--t500)">.</span>ai
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#perjalanan">Alur 01–05</a></li>
+        <li><a href="/#cara-kerja">Fitur</a></li>
+        <li><a href="/template">Template CV</a></li>
+        <li><a href="/kebijakan-privasi">Privasi</a></li>
+        <li><a href="/#hubungi">Hubungi</a></li>
+      </ul>
+      <div style="display:flex;gap:8px;align-items:center">
+        {% if home_url %}
+        <a class="btn btn-primary btn-sm" href="{{ home_url }}">Buka Dasbor →</a>
+        {% else %}
+        <a class="btn btn-ghost btn-sm" href="/masuk">Masuk</a>
+        <a class="btn btn-primary btn-sm" href="/daftar">Mulai Analisis →</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top:96px;position:relative;z-index:1">{% block content %}{% endblock %}</main>
+
+  <footer class="pub-footer">
+    <div class="wrap grid g3">
+      <div>
+        <strong style="font:700 20px var(--serif);color:#fff">CVision.ai</strong>
+        <p style="font-size:13px;color:var(--p200);margin-top:10px">Analisis CV berbasis AI (Gemini) dan rekomendasi
+          perusahaan terverifikasi. <strong style="color:var(--s300)">Hanya merekomendasikan</strong> — tanpa kirim
+          lamaran otomatis.</p>
+      </div>
+      <div>
+        <p class="eyebrow" style="color:var(--s300)">Jelajah</p>
+        <p style="font-size:14px"><a href="/#perjalanan">Alur Kerja</a> · <a href="/template">Template CV</a> · <a
+            href="/kebijakan-privasi">Privasi</a> · <a href="/#hubungi">Hubungi</a></p>
+      </div>
+      <div>
+        <p class="eyebrow" style="color:var(--s300)">Akun</p>
+        <p style="font-size:14px"><a href="/masuk">Masuk</a> · <a href="/daftar">Daftar pelamar</a> · <a
+            href="/lupa-kata-sandi">Lupa kata sandi</a></p>
+      </div>
+    </div>
+    <p
+      style="text-align:center;font-size:12px;color:var(--p200);margin-top:28px;border-top:1px solid var(--p600);padding-top:18px">
+      © 2026 CVision AI · Optical Clarity Design</p>
+  </footer>
+  <script src="/static/app.js?v=3"></script>
+</body>
+
+</html>

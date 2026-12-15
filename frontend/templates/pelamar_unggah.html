@@ -1,0 +1,138 @@
+{% extends "base_dash.html" %}
+{% block title %}Unggah CV{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: STUDIO PEMINDAIAN OPTIK AI (Animated Floating PDF/DOCX Files + Laser Beam) -->
+<section class="page-hero hero-indigo">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Studio Pemindaian Optik AI</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Unggah & Pindai <span style="color:var(--s300)">CV Anda</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Berkas PDF atau DOCX (maks. 5 MB) disimpan di penyimpanan privat, diekstrak oleh backend Python, dan dievaluasi oleh Google Gemini AI.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:155px;height:155px"></div>
+    <div class="art-file f-left"><span class="af-tag" style="background:#FEE2E2;color:var(--danger)">PDF</span><div class="af-l dark"></div><div class="af-l"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid" style="overflow:hidden">
+      <span class="af-tag" style="background:var(--s100);color:var(--s900)">PINDAI</span>
+      <div class="af-l dark"></div><div class="af-l blue"></div><div class="af-l lime"></div><div class="af-l"></div>
+      <div class="cv-scan"></div>
+    </div>
+    <div class="art-file f-right"><span class="af-tag" style="background:var(--t50);color:var(--t800)">DOCX</span><div class="af-l blue"></div><div class="af-l"></div><div class="af-l"></div></div>
+  </div>
+</section>
+
+{% if not has_gemini %}
+  <div class="alert-warn" style="margin-bottom:20px"><strong>GEMINI_API_KEY belum diisi</strong> di file <code>3-programmer/.env</code>.</div>
+{% endif %}
+
+<!-- BALANCED 2-COLUMN STUDIO: UPLOAD DROPZONE + RUBRIC LENS PREVIEW -->
+<div id="upload-workspace" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));align-items:start">
+  <div id="upload-box" class="card" style="display:grid;gap:18px">
+    <div id="dropzone" style="border:2px dashed var(--t400);border-radius:22px;padding:38px 20px;text-align:center;cursor:pointer;background:linear-gradient(180deg,var(--t50) 0%,#fff 100%);transition:.25s">
+      <div class="float-slow" style="width:66px;height:82px;margin:0 auto 12px;border-radius:16px;background:#fff;border:1px solid var(--t200);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px">
+        <span style="font-size:26px">📄</span>
+        <span style="font-size:9px;font-weight:800;color:var(--t700);letter-spacing:.1em">PDF · DOCX</span>
+      </div>
+      <h3 style="font-size:22px">Tarik & lepas berkas CV di sini</h3>
+      <p id="file-label" style="font-size:13.5px;color:var(--n700);margin:6px 0 16px">Atau pilih dari perangkat Anda · Maksimal 5 MB</p>
+      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cv-file').click()">Pilih Berkas CV</button>
+      <input type="file" id="cv-file" accept=".pdf,.docx" style="display:none" />
+    </div>
+
+    <label style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;cursor:pointer;background:var(--n50);padding:12px 14px;border-radius:16px;border:1px solid var(--n200)">
+      <input type="checkbox" id="consent" style="margin-top:4px;accent-color:var(--p700)" />
+      <span>Saya menyetujui isi CV saya diproses oleh AI (Google Gemini) sesuai <a href="/kebijakan-privasi" target="_blank" style="color:var(--t600);font-weight:700">Kebijakan Privasi</a>. (Otomatis tercatat di <code>persetujuan_data</code>.)</span>
+    </label>
+
+    <div id="err-box" class="alert-err" style="display:none"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <span class="badge badge-info">Sisa kuota 24 jam: <strong>{{ left }}</strong></span>
+      <button type="button" id="start-btn" class="btn btn-primary" disabled>Mulai Analisis AI →</button>
+    </div>
+  </div>
+
+  <!-- Right Column: What AI Checks (Rubric Weights & Privacy Guarantee) -->
+  <aside class="card" style="display:grid;gap:14px;background:linear-gradient(180deg,#fff 0%,var(--n50) 100%)">
+    <div>
+      <p class="eyebrow">Lensa Rubrik v1.0</p>
+      <h3 style="font-size:21px">4 Aspek yang Dinilai AI</h3>
+      <p style="font-size:13px;color:var(--n700);margin:4px 0 0">Setiap unggahan menghasilkan skor terstruktur beserta ekstraksi pendidikan & pengalaman:</p>
+    </div>
+    <div style="display:grid;gap:10px;font-size:13px">
+      <div style="padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--n200)"><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--p700)"><span>1. Struktur & Keterbacaan ATS</span><span class="badge badge-info">25%</span></div><div style="font-size:12px;color:var(--n700);margin-top:3px">Hierarki bagian, format bersih, dan kemudahan dibaca sistem.</div></div>
+      <div style="padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--n200)"><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--p700)"><span>2. Relevansi Pengalaman</span><span class="badge badge-aktif">30%</span></div><div style="font-size:12px;color:var(--n700);margin-top:3px">Kesesuaian riwayat kerja/proyek dengan target posisi Anda.</div></div>
+      <div style="padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--n200)"><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--p700)"><span>3. Dampak & Angka Terukur</span><span class="badge badge-menunggu">20%</span></div><div style="font-size:12px;color:var(--n700);margin-top:3px">Penggunaan kata kerja aktif dan metrik hasil nyata.</div></div>
+      <div style="padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--n200)"><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--p700)"><span>4. Kelengkapan Keterampilan</span><span class="badge badge-info">25%</span></div><div style="font-size:12px;color:var(--n700);margin-top:3px">Kecocokan hard-skill & soft-skill terhadap lowongan aktif.</div></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ACTIVE SCANNING OVERLAY CARD -->
+<div id="scan-box" class="card grid g2" style="display:none;align-items:center;padding:34px">
+  <div class="cv-mock">
+    <div style="display:flex;gap:10px"><div style="width:36px;height:36px;border-radius:50%;background:var(--p700)"></div><div style="flex:1"><div class="cv-line" style="width:65%;background:var(--n800)"></div><div class="cv-line" style="width:40%"></div></div></div>
+    <div style="height:2px;background:var(--p700);margin:14px 0"></div>
+    <div class="cv-line"></div><div class="cv-line" style="width:85%"></div><div class="cv-line" style="width:70%"></div>
+    <div class="cv-line" style="margin-top:16px"></div><div class="cv-line" style="width:90%"></div>
+    <div class="cv-scan"></div>
+  </div>
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Pemindaian Aktif</p>
+    <h2 style="font-size:28px">Sedang memindai berkas CV…</h2>
+    <p style="font-size:14px;color:var(--n700)">Biasanya 10–35 detik. Jangan tutup halaman ini.</p>
+    <ol style="list-style:none;padding:0;font-size:14px;font-weight:600;display:grid;gap:10px;margin-top:18px">
+      <li style="padding:10px 14px;border-radius:12px;background:var(--s50);color:var(--s900)">✓ 1. Menyimpan berkas privat & mencatat <code>persetujuan_data</code></li>
+      <li style="padding:10px 14px;border-radius:12px;background:var(--t50);color:var(--t800)">● 2. Mengekstrak teks PDF/DOCX & memanggil Gemini AI</li>
+      <li style="padding:10px 14px;border-radius:12px;background:var(--n100);color:var(--n700)">3. Menilai 4 kriteria rubrik & riwayat pendidikan/pengalaman</li>
+      <li style="padding:10px 14px;border-radius:12px;background:var(--n100);color:var(--n700)">4. Menghitung 4 sub-skor kecocokan perusahaan aktif</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const fileIn = document.getElementById("cv-file");
+const consent = document.getElementById("consent");
+const btn = document.getElementById("start-btn");
+const lbl = document.getElementById("file-label");
+const errBox = document.getElementById("err-box");
+let picked = null;
+
+function sync() { btn.disabled = !(picked && consent.checked); }
+function pick(f) {
+  errBox.style.display = "none";
+  if (!f) return;
+  const n = f.name.toLowerCase();
+  if (!n.endsWith(".pdf") && !n.endsWith(".docx")) { errBox.textContent = "Format harus PDF atau DOCX."; errBox.style.display = "block"; return; }
+  if (f.size > 5 * 1024 * 1024) { errBox.textContent = "Ukuran file maksimal 5 MB."; errBox.style.display = "block"; return; }
+  picked = f;
+  lbl.innerHTML = `<span class="badge badge-aktif">✓ Siap Dipindai: ${f.name} (${Math.round(f.size/1024)} KB)</span>`;
+  sync();
+}
+fileIn.addEventListener("change", (e) => pick(e.target.files[0]));
+consent.addEventListener("change", sync);
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.style.borderColor = "#421920"; dz.style.transform = "scale(1.01)"; });
+dz.addEventListener("dragleave", () => { dz.style.borderColor = "#7480B8"; dz.style.transform = "none"; });
+dz.addEventListener("drop", (e) => { e.preventDefault(); dz.style.borderColor = "#7480B8"; dz.style.transform = "none"; pick(e.dataTransfer.files[0]); });
+
+btn.addEventListener("click", async () => {
+  if (!picked || !consent.checked) return;
+  document.getElementById("upload-workspace").style.display = "none";
+  document.getElementById("scan-box").style.display = "grid";
+  const fd = new FormData();
+  fd.set("cv", picked);
+  fd.set("consent", "on");
+  try {
+    const res = await fetch("/api/analisis", { method: "POST", body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Gagal menganalisis CV.");
+    window.location.href = `/analisis/${data.id}`;
+  } catch (e) {
+    document.getElementById("scan-box").style.display = "none";
+    document.getElementById("upload-workspace").style.display = "grid";
+    errBox.textContent = e.message;
+    errBox.style.display = "block";
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base_dash.html" %}
+{% block title %}Log Aktivitas{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: JEJAK AUDIT & KEAMANAN SISTEM -->
+<section class="page-hero hero-plum">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Rekaman Audit Real-Time</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Log <span style="color:var(--s300)">Aktivitas Sistem</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Seluruh peristiwa penting — mulai dari autentikasi, analisis CV, verifikasi perusahaan, hingga perubahan status akun — tercatat otomatis di <code>log_aktivitas</code>.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--t50);color:var(--t800)">LOGIN</span><div class="af-l blue"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid"><span class="af-tag" style="background:var(--s100);color:var(--s900)">AUDIT</span><div class="af-l lime"></div><div class="af-l dark"></div><div class="af-l"></div></div>
+    <div class="art-file f-right"><span class="af-tag" style="background:var(--p50);color:var(--p700)">VERIF</span><div class="af-l dark"></div><div class="af-l"></div></div>
+  </div>
+</section>
+
+<form method="get" class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 20px;margin-bottom:18px">
+  <input name="q" value="{{ q }}" class="input" style="flex:1;min-width:220px" placeholder="Cari jenis aktivitas (mis. LOGIN, ANALISIS_CV, PERUSAHAAN_AKTIF) atau keterangan…" />
+  <button class="btn btn-primary btn-sm" type="submit">Cari Log</button>
+  {% if q %}<a class="btn btn-ghost btn-sm" href="/superadmin/log">Reset</a>{% endif %}
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Waktu</th><th>Aktor</th><th>Jenis Aktivitas</th><th>Entitas</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr>
+        <td style="white-space:nowrap;font-size:13px">{{ l.waktu_aktivitas|fmt_dt }}</td>
+        <td><strong>{{ l.pengguna.nama_lengkap }}</strong> <small style="color:var(--n700)">({{ l.pengguna.peran }})</small></td>
+        <td><span class="badge badge-info">{{ l.jenis_aktivitas }}</span></td>
+        <td><code>{{ l.jenis_entitas }}</code></td>
+        <td>{{ l.keterangan or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

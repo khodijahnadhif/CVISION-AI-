@@ -1,0 +1,54 @@
+{% extends "base_dash.html" %}
+{% block title %}Perusahaan Favorit{% endblock %}
+{% block content %}
+<!-- UNIQUE HERO: KOLEKSI PERUSAHAAN INCARAN -->
+<section class="page-hero hero-wine">
+  <div>
+    <p class="eyebrow"><span class="pulse-dot"></span> Daftar Incaran Pribadi</p>
+    <h1 style="font-size:clamp(30px,4vw,40px)">Perusahaan <span style="color:var(--s300)">Favorit</span></h1>
+    <p style="margin:8px 0 0;font-size:14.5px;max-width:520px">Simpan perusahaan terverifikasi yang menarik dari hasil rekomendasi Anda agar mudah dikunjungi situs resminya saat siap melamar.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-orb" style="width:148px;height:148px"></div>
+    <div class="art-file f-left"><span class="af-tag" style="background:var(--s100);color:var(--s900)">AKTIF</span><div class="af-l dark"></div><div class="af-l"></div></div>
+    <div class="art-file f-mid" style="align-items:center;justify-content:center">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font-size:22px">♥</div>
+      <strong style="font-size:11px;margin-top:4px">{{ saved|length }} TERSIMPAN</strong>
+    </div>
+  </div>
+</section>
+
+{% if not saved %}
+  <div class="card" style="text-align:center;padding:48px 24px">
+    <div class="float-slow" style="font-size:38px;margin-bottom:8px">♥</div>
+    <h2 style="font-size:24px">Belum ada perusahaan favorit</h2>
+    <p style="color:var(--n800);margin:8px auto 20px;max-width:420px">Klik tombol <strong>♡ Simpan</strong> pada kartu rekomendasi perusahaan di halaman Hasil Analisis untuk menaruhnya di sini.</p>
+    <a class="btn btn-primary" href="/riwayat">Buka Hasil Analisis →</a>
+  </div>
+{% else %}
+  <div class="grid g2">
+    {% for f in saved %}
+    {% set c = f.perusahaan %}
+    <article class="card card-hover" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:14px;background:var(--p700);color:var(--s300);display:grid;place-items:center;font:700 18px var(--serif)">{{ c.nama_perusahaan[0] }}</div>
+          <div><h3 style="font-size:20px">{{ c.nama_perusahaan }}</h3><div style="font-size:12.5px;color:var(--n700)">{{ c.bidang_industri }} · {{ c.lokasi }}</div></div>
+        </div>
+        <span class="badge badge-{{ 'aktif' if c.status_verifikasi == 'aktif' else 'nonaktif' }}">{{ c.status_verifikasi }}</span>
+      </div>
+      {% if c.status_verifikasi == 'aktif' %}
+        <p style="font-size:14px;margin:4px 0;flex:1">{{ c.deskripsi }}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--n200)">
+          <a class="btn btn-outline btn-sm" href="{{ c.situs_web }}" target="_blank" rel="noopener">Kunjungi Situs Resmi ↗</a>
+          <form method="post" action="/favorit/{{ c.id_perusahaan }}"><button class="btn btn-ghost btn-sm" type="submit">Hapus</button></form>
+        </div>
+      {% else %}
+        <p style="font-size:13px;color:var(--danger);margin:4px 0">Perusahaan sedang tidak aktif sehingga tidak muncul di rekomendasi.</p>
+        <form method="post" action="/favorit/{{ c.id_perusahaan }}"><button class="btn btn-ghost btn-sm" type="submit">Hapus favorit</button></form>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
